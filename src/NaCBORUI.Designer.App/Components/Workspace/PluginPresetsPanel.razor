@@ -1,0 +1,49 @@
+@using NaCBORUI.Designer.Abstractions
+
+<div class="catalog-toolbar" style="gap:8px;flex-wrap:wrap">
+    <input type="search" placeholder="Фильтр пресетов…" @bind="Query" @bind:event="oninput" style="min-width:160px;flex:1" />
+    <span>@Filtered.Count из @Presets.Count</span>
+</div>
+<div class="catalog-scroll" style="padding:8px;display:flex;flex-direction:column;gap:8px">
+    @if (Filtered.Count == 0)
+    {
+        <p style="opacity:0.7;margin:0">Пресеты не найдены.</p>
+    }
+    else
+    {
+        @foreach (var group in Filtered.GroupBy(p => p.Category))
+        {
+            <section style="display:flex;flex-direction:column;gap:6px">
+                <strong style="font-size:12px;opacity:0.75;text-transform:uppercase">@group.Key</strong>
+                @foreach (var preset in group)
+                {
+                    <article @key="preset.Id" style="border:1px solid var(--border-color, rgba(127,127,127,0.28));border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:4px">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                            <strong>@preset.Title</strong>
+                            <button type="button" class="button secondary" style="padding:2px 8px;font-size:12px"
+                                    @onclick="() => OnInsertIntoPrompt.InvokeAsync(preset)">В запрос AI</button>
+                        </div>
+                        <div style="font-size:12px;opacity:0.8">@preset.Description</div>
+                        <details>
+                            <summary style="font-size:11px;cursor:pointer;opacity:0.7">JSON-шаблон</summary>
+                            <pre style="font-size:11px;overflow:auto;max-height:140px;margin:4px 0 0">@preset.TemplateNodeJson</pre>
+                        </details>
+                    </article>
+                }
+            </section>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public IReadOnlyList<DesignerControlPreset> Presets { get; set; } = [];
+    [Parameter] public EventCallback<DesignerControlPreset> OnInsertIntoPrompt { get; set; }
+    private string Query { get; set; } = string.Empty;
+
+    private IReadOnlyList<DesignerControlPreset> Filtered => string.IsNullOrWhiteSpace(Query)
+        ? Presets
+        : Presets.Where(p =>
+            p.Title.Contains(Query, StringComparison.OrdinalIgnoreCase) ||
+            p.Category.Contains(Query, StringComparison.OrdinalIgnoreCase) ||
+            p.Description.Contains(Query, StringComparison.OrdinalIgnoreCase)).ToArray();
+}

@@ -1,0 +1,17 @@
+# Build outputs and caches
+bin/
+obj/
+.artifacts/
+local/
+.vs/
+.idea/
+*.user
+
+# MAUI / Android signing and packages
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Generated WebView codec bundle copied from NaCBORUI.Codecs NuGet
+src/NaCBORUI.Designer.App/wwwroot/js/browser-tools.js

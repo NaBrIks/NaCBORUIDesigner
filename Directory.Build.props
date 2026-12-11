@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <VersionMajor>0</VersionMajor>
+    <VersionMinor>2</VersionMinor>
+    <VersionPatch>0</VersionPatch>
+    <Version>$(VersionMajor).$(VersionMinor).$(VersionPatch)</Version>
+    <AssemblyVersion>$(Version).0</AssemblyVersion>
+    <FileVersion>$(Version).0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <Authors>Oleg Kozhevnikov</Authors>
+    <Company>NaBrIks</Company>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/NaBrIks/NaCBORUIDesigner</RepositoryUrl>
+    <!-- Use workspace local/builds/NaCBORUIDesigner when running inside the owner's multi-project root;
+         standalone clones keep standard .artifacts inside the repository. -->
+    <ArtifactsPath Condition="Exists('$(MSBuildThisFileDirectory)..\local')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\local\builds\NaCBORUIDesigner'))</ArtifactsPath>
+    <ArtifactsPath Condition="'$(ArtifactsPath)' == ''">$(MSBuildThisFileDirectory).artifacts</ArtifactsPath>
+  </PropertyGroup>
+</Project>

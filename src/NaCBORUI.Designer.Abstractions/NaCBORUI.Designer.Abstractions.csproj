@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>NaCBORUI.Designer.Abstractions</RootNamespace>
+    <PackageId>NaCBORUI.Designer.Abstractions</PackageId>
+    <Description>Plugin SDK and display target abstractions for NaCBORUIDesigner.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SPLA.Domain" />
+  </ItemGroup>
+</Project>

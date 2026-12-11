@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NaCBORUI.Designer.Abstractions/NaCBORUI.Designer.Abstractions.csproj" />
+    <Project Path="src/NaCBORUI.Designer.Core/NaCBORUI.Designer.Core.csproj" />
+    <Project Path="src/NaCBORUI.Designer.App/NaCBORUI.Designer.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NaCBORUI.Designer.Core.Tests/NaCBORUI.Designer.Core.Tests.csproj" />
+    <Project Path="tests/NaCBORUI.Designer.Interaction.Tests/NaCBORUI.Designer.Interaction.Tests.csproj" />
+  </Folder>
+</Solution>

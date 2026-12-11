@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>NaCBORUI.Designer.Core</RootNamespace>
+    <PackageId>NaCBORUI.Designer.Core</PackageId>
+    <Description>Core session, editing state, plugin registry, and Streamable HTTP MCP host for NaCBORUIDesigner.</Description>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NaCBORUI.Designer.Abstractions\NaCBORUI.Designer.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NaCBORUI.Codecs" />
+    <PackageReference Include="SPLA.Agent" />
+    <PackageReference Include="SPLA.LLM.OpenAiCompat" />
+    <PackageReference Include="SPLA.LLM.OpenRouter" />
+    <PackageReference Include="SPLA.Mcp.Client" />
+    <PackageReference Include="SPLA.Mcp" />
+    <PackageReference Include="Markdig" />
+  </ItemGroup>
+</Project>
