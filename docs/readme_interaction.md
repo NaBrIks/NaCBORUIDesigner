@@ -1,12 +1,13 @@
 # Designer drag and selection contract
 
-[Русский](README.ru.md)
+[Русский](readme_interaction.ru.md) · [Documentation](README.md)
 
-`DesignerDragRegistry` is the shared C# registry for pointer drag and touch/keyboard
+[`DesignerDragRegistry`](../src/NaCBORUI.Designer.Core/Interaction/DesignerDragRegistry.cs) is the shared C# registry for pointer drag and touch/keyboard
 select-then-apply. All supported source/target pairs live in its `Rules` table.
-There is no component-local compatibility switch and no dynamically loaded plugin.
+There is no component-local compatibility switch and no dynamically loaded drag-route plugin
+(product extensions use `IDesignerPlugin` in `NaCBORUI.Designer.Abstractions`).
 
-`wwwroot/js/designer-drag.js` uses delegated Pointer Events inside WebView.
+[`wwwroot/js/designer-drag.js`](../src/NaCBORUI.Designer.App/wwwroot/js/designer-drag.js) uses delegated Pointer Events inside WebView.
 `data-designer-drag` marks a source containing a `data-designer-drag-select`
 button. `data-designer-drop` marks a destination containing a
 `data-designer-drop-apply` button. Crossing the drag threshold invokes selection;
@@ -15,7 +16,7 @@ commands as explicit tap actions. The adapter briefly waits for Blazor selection
 rendering and never enables an invalid target. Native HTML drag is suppressed.
 The C# registry remains the authority for references, acceptance and commands.
 Mouse can drag a row; touch/pen starts only from the select handle. Shared
-`wwwroot/css/designer-drag.css` disables touch scrolling only on that handle,
+[`wwwroot/css/designer-drag.css`](../src/NaCBORUI.Designer.App/wwwroot/css/designer-drag.css) disables touch scrolling only on that handle,
 preserving normal table scrolling. Source removal when a field dialog closes is
 supported. Escape, pointer cancellation and window blur cancel the gesture.
 
@@ -47,5 +48,6 @@ Tree movement, condition operand routes and panel docking are not registered unt
 their actual commands are implemented. Adding a route requires updating this table
 and its command, not teaching every component a new payload convention.
 
-The independent [.NET 11 check executable](../../Interaction.Tests/NaCBORUI.Designer.Interaction.Tests.csproj)
-links the production registry and references the real Core catalog types.
+The independent [`.NET 11` check executable](../tests/NaCBORUI.Designer.Interaction.Tests/NaCBORUI.Designer.Interaction.Tests.csproj)
+links the production registry and references the real Core catalog types
+(alongside [WebView pointer transport tests](../tests/NaCBORUI.Designer.Interaction.Tests/drag-transport.test.mjs)).

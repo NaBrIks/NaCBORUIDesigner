@@ -1,8 +1,11 @@
 # SPLA-backed designer core
 
+[Русский](readme_core.ru.md) · [Documentation](README.md)
+
 This module composes existing SPLA components. It does not contain an HTTP/SSE/OpenAI
 transport, a JSON-RPC client, tool-call decoder or agent loop. SPLA remains unchanged.
-SPLA libraries (`SPLA.*`) and `NaCBORUI.Codecs` are consumed via NuGet `<PackageReference>`;
+SPLA libraries (`SPLA.*`) and `NaCBORUI.Codecs` are consumed via NuGet `<PackageReference>`
+pinned in [`Directory.Packages.props`](../Directory.Packages.props);
 no engine sources are copied into this tool.
 
 The reusable stack is `Conversation` + `ConversationOrchestrator` +
@@ -21,8 +24,8 @@ Cross-launch chat archives are not implemented in this first host. Images are na
 SPLA ImageAttachment data URLs. ToolImage feedback is decoded by SPLA and uses the
 existing last-tool-image policy; user reference pictures remain in the conversation.
 Binary documents and audio attachments are not silently represented as pictures.
-The three maintained English shared Designer prompt originals are embedded by link,
-so the MAUI client does not acquire a second set of copied instructions.
+Base English shared authoring instructions are read from `NaCBORUIAuthoringPrompts.ReadCombinedEnglishPrompts()`
+in the `NaCBORUI.Codecs` NuGet package and optionally extended via `IDesignerPlugin.GetSystemPromptAddendum()`.
 
 The UI consumes Messages, LiveText, LiveReasoning, Status, IsBusy, LastError, Log,
 Tools and Preview. Changed may arrive on a worker thread: dispatch rendering through
@@ -35,9 +38,11 @@ conversation history and does not replace or save the device project.
 
 ## MCP endpoint
 
-Direct API uses the application's bridge to the shared WebView codecs. Device
-MCP and MCP proxy profiles use the same SPLA HTTP client. The optional external Windows MCP endpoint runs via `DesignerExternalMcpServer`
-(`SPLA.Mcp.McpHttpServer`) when `NACBORUI_DESIGNER_MCP_PORT` is set.
+Direct API uses the application's bridge (`BrowserToolsBridge`) to the shared WebView codecs (`DirectDesignerToolHost`),
+including Windows `UsbPreview` serial transport (`COM*`). Device
+MCP and MCP proxy profiles use the same SPLA HTTP client (`McpToolHostAdapter`). The optional external Windows MCP endpoint runs via `DesignerExternalMcpServer`
+(`SPLA.Mcp.McpHttpServer`, pure C# on `http://127.0.0.1:<port>/mcp`) when `NACBORUI_DESIGNER_MCP_PORT` is set.
+Loaded `IDesignerPlugin` tool hosts (`DesignerPluginLoader`, `DesignerPluginRegistry`) merge with target tools via `CompositeDesignerToolHost`.
 
 SPLA owns the session, negotiated protocol, cancellation and tool invocation.
 No substitute process or HTTP listener is started by this core. Discovery must
@@ -51,12 +56,11 @@ From the repository root:
 dotnet run --project tests/NaCBORUI.Designer.Core.Tests/NaCBORUI.Designer.Core.Tests.csproj
 ```
 
-Always redirect artifacts for the whole ProjectReference graph when testing this
-read-only SPLA integration. This keeps all dependency obj/bin outputs under this
-repository's ignored local directory. The executable verification uses an in-memory
-HttpMessageHandler, exercises SPLA's real HTTP/MCP/OpenAI code, and opens no listener.
+Build outputs are routed automatically by [`Directory.Build.props`](../Directory.Build.props) to `..\local\builds\NaCBORUIDesigner`
+(when a sibling `..\local` directory exists) or `.artifacts\` inside this repository. The executable verification uses an in-memory
+HttpMessageHandler and an in-process `DesignerExternalMcpServer` test, exercises SPLA's real HTTP/MCP/OpenAI code, and opens no external listener.
 It checks discovery/session headers, model retrieval, multimodal serialization,
-model-tool-model history, image preview, multi-turn state, cancellation and redaction.
+model-tool-model history, image preview, multi-turn state, queue/Stop/Resume, editing snapshots, plugin hooks, cancellation and redaction.
 The Core project targets portable net11.0. Successful Windows compilation does not prove
 Android AOT/trimming or device/network operation; the MAUI shell must verify those.
 

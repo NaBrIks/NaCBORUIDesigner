@@ -1,13 +1,13 @@
 # Контракт перетаскивания и выбора Designer
 
-[English](README.md)
+[English](readme_interaction.md) · [Документация](README.ru.md)
 
-`DesignerDragRegistry` — единый C#-реестр для перетаскивания мышью и последовательного
+[`DesignerDragRegistry`](../src/NaCBORUI.Designer.Core/Interaction/DesignerDragRegistry.cs) — единый C#-реестр для перетаскивания мышью и последовательного
 выбора/применения на touch или клавиатуре. Все поддерживаемые пары находятся в
 таблице `Rules`. Компоненты не содержат собственных правил совместимости.
-Динамической системы плагинов нет.
+Динамической системы плагинов маршрутов перетаскивания нет (расширения продуктов используют `IDesignerPlugin` в `NaCBORUI.Designer.Abstractions`).
 
-`wwwroot/js/designer-drag.js` использует общую обработку Pointer Events в WebView.
+[`wwwroot/js/designer-drag.js`](../src/NaCBORUI.Designer.App/wwwroot/js/designer-drag.js) использует общую обработку Pointer Events в WebView.
 `data-designer-drag` обозначает источник с кнопкой `data-designer-drag-select`.
 `data-designer-drop` обозначает назначение с кнопкой `data-designer-drop-apply`.
 После порога перемещения вызывается выбор, при отпускании — доступная кнопка
@@ -15,7 +15,7 @@
 ждёт отображения выбора Blazor и никогда не включает недоступную кнопку.
 Нативное HTML-перетаскивание подавляется. Ссылками, допуском и командами владеет
 C#-реестр. Мышью можно переносить строку, touch/пером — только за кнопку выбора.
-Общий `wwwroot/css/designer-drag.css` отключает прокрутку лишь на этой кнопке,
+Общий [`wwwroot/css/designer-drag.css`](../src/NaCBORUI.Designer.App/wwwroot/css/designer-drag.css) отключает прокрутку лишь на этой кнопке,
 сохраняя обычную прокрутку таблицы. Удаление строки при закрытии диалога полей
 поддерживается. Escape, отмена pointer и потеря фокуса окна отменяют жест.
 
@@ -49,5 +49,6 @@ C#-реестр. Мышью можно переносить строку, touch/
 Новый маршрут добавляется в общую таблицу вместе с командой, без новых
 соглашений о payload внутри каждого компонента.
 
-Отдельный проверочный проект .NET 11 находится в `tools/designer/Interaction.Tests`.
-Он подключает рабочий файл реестра и настоящие типы каталога из Core.
+Отдельный [проверочный проект `.NET 11`](../tests/NaCBORUI.Designer.Interaction.Tests/NaCBORUI.Designer.Interaction.Tests.csproj)
+подключает рабочий файл реестра и настоящие типы каталога из Core
+(рядом с [тестами WebView-транспорта](../tests/NaCBORUI.Designer.Interaction.Tests/drag-transport.test.mjs)).

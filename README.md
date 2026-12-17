@@ -1,6 +1,6 @@
 # NaCBORUIDesigner
 
-[Русский](README.ru.md) · [Core Architecture](src/NaCBORUI.Designer.Core/README.md) · [Interaction & Drag/Drop](src/NaCBORUI.Designer.App/Interaction/README.md) · [UI Principles](src/NaCBORUI.Designer.App/docs/ui-principles.md) · [MIT](LICENSE)
+[Русский](README.ru.md) · [Documentation](docs/README.md) · [Core Architecture](docs/readme_core.md) · [Interaction & Drag/Drop](docs/readme_interaction.md) · [UI Principles](docs/readme_ui_principles.md) · [MIT](LICENSE)
 
 **Visual and AI-assisted UI editor for [NaCBORUIforLVGL](https://github.com/NaBrIks/NaCBORUIforLVGL) targets on Windows and Android, paired with a .NET 11 Plugin SDK for product-specific controls, palettes, and domain tools.** Built with .NET 11 MAUI Blazor Hybrid over `SPLA` conversation/MCP libraries and shared `NaCBORUI.Codecs`.
 
@@ -125,6 +125,7 @@ Example client entry (`mcp_config.json`):
 - `src/NaCBORUI.Designer.Core` — portable `net11.0` core (`DesignerSession`, `DesignerExternalMcpServer`, `DesignerPluginLoader`, `CompositeDesignerToolHost`, editing and drag-registry logic).
 - `src/NaCBORUI.Designer.App` — MAUI Blazor Hybrid application (`net11.0-windows10.0.19041.0` and `net11.0-android`).
 - `tests/` — Core, Interaction, and WebView drag-transport tests.
+- `agents/` and `docs/` — English-only agent specifications (`agents/`) and bilingual documentation, ADRs, and living guides ([`docs/README.md`](docs/README.md)).
 - `RunDesigner.cmd`, `build.ps1`, `install-phone.ps1`, `PackNuGet.ps1` — build, launch, deploy, and NuGet packaging helpers.
 
 Licensed under the [MIT License](LICENSE).

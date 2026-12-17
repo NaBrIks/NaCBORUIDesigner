@@ -1,6 +1,6 @@
 # NaCBORUIDesigner
 
-[English](README.md) · [Архитектура Core](src/NaCBORUI.Designer.Core/README.md) · [Контракт Drag/Drop](src/NaCBORUI.Designer.App/Interaction/README.ru.md) · [Принципы UI](src/NaCBORUI.Designer.App/docs/ui-principles.md) · [MIT](LICENSE)
+[English](README.md) · [Документация](docs/README.ru.md) · [Архитектура Core](docs/readme_core.ru.md) · [Контракт Drag/Drop](docs/readme_interaction.ru.md) · [Принципы UI](docs/readme_ui_principles.ru.md) · [MIT](LICENSE)
 
 **Визуальный и ИИ-ассистируемый редактор интерфейсов для целей [NaCBORUIforLVGL](https://github.com/NaBrIks/NaCBORUIforLVGL) на Windows и Android с .NET 11 SDK плагинов для предметных контролов, палитр и инструментов.** Построен на .NET 11 MAUI Blazor Hybrid поверх библиотек `SPLA` (диалоги и MCP) и общих кодеков `NaCBORUI.Codecs`.
 
@@ -125,6 +125,7 @@ node --test tests\NaCBORUI.Designer.Interaction.Tests\drag-transport.test.mjs
 - `src/NaCBORUI.Designer.Core` — переносимое ядро `net11.0` (`DesignerSession`, `DesignerExternalMcpServer`, `DesignerPluginLoader`, `CompositeDesignerToolHost`, логика редактирования и Drag/Drop).
 - `src/NaCBORUI.Designer.App` — приложение MAUI Blazor Hybrid (`net11.0-windows10.0.19041.0` и `net11.0-android`).
 - `tests/` — тесты ядра, взаимодействия и транспорта перетаскивания.
+- `agents/` и `docs/` — англоязычные правила для агентов (`agents/`) и двуязычная документация, ADR и живые руководства ([`docs/README.ru.md`](docs/README.ru.md)).
 - `RunDesigner.cmd`, `build.ps1`, `install-phone.ps1`, `PackNuGet.ps1` — скрипты сборки, запуска, установки и публикации пакетов.
 
 Код распространяется по лицензии [MIT](LICENSE).
